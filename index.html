@@ -22,7 +22,7 @@
 <!-- ─── HERO ─── -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <video class="hero-video" id="heroVideo" src="assets/hero-intro.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="hero-video" id="heroVideo" src="assets/hero-intro.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="hero-overlay"></div>
   <div class="hero-grid-pattern"></div>
   <div class="hero-red-bar"></div>
@@ -583,7 +583,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!isOpen) item.classList.add('open');
   };
 
-  /* ── HERO INTRO VIDEO (PLAY ONCE, THEN REVEAL STATIC IMAGE) ── */
+  /* ── HERO INTRO VIDEO (LOOP) ── */
   var hv = document.getElementById('heroVideo');
   if (hv) {
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -592,8 +592,6 @@ document.addEventListener('DOMContentLoaded', function() {
     } else {
       hv.muted = true;
       hv.defaultMuted = true;
-      var hideVideo = function() { hv.classList.add('is-ended'); };
-      hv.addEventListener('ended', hideVideo, { once: true });
       var startVideo = function() {
         var p = hv.play && hv.play();
         if (p && typeof p.catch === 'function') p.catch(function() {});
