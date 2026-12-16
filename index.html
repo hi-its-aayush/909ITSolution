@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=20261216v">
 </head>
 <body data-page="home" data-depth="0">
 
@@ -22,9 +22,7 @@
 <!-- ─── HERO ─── -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <video class="hero-video" id="heroVideo" autoplay muted playsinline preload="metadata" aria-hidden="true">
-    <source src="assets/hero-intro.mp4" type="video/mp4">
-  </video>
+  <video class="hero-video" id="heroVideo" src="assets/hero-intro.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="hero-overlay"></div>
   <div class="hero-grid-pattern"></div>
   <div class="hero-red-bar"></div>
@@ -592,11 +590,19 @@ document.addEventListener('DOMContentLoaded', function() {
       hv.classList.add('is-ended');
       hv.pause();
     } else {
+      hv.muted = true;
+      hv.defaultMuted = true;
       var hideVideo = function() { hv.classList.add('is-ended'); };
       hv.addEventListener('ended', hideVideo, { once: true });
-      hv.addEventListener('error', hideVideo, { once: true });
-      var p = hv.play && hv.play();
-      if (p && typeof p.catch === 'function') p.catch(hideVideo);
+      var startVideo = function() {
+        var p = hv.play && hv.play();
+        if (p && typeof p.catch === 'function') p.catch(function() {});
+      };
+      if (hv.readyState >= 2) {
+        startVideo();
+      } else {
+        hv.addEventListener('canplay', startVideo, { once: true });
+      }
     }
   }
 
