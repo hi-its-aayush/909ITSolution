@@ -15,7 +15,7 @@
 <!-- ─── HERO ─── -->
 <section class="page-hero">
   <div class="page-hero-bg" style="background-image:url('images/hero-quickrpa.jpg');"></div>
-  <video class="hero-video" src="assets/quickrpa-corridor.mp4" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+  <video class="hero-video" id="quickrpaHeroVideo" src="assets/quickrpa-corridor.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
   <div class="page-hero-overlay"></div>
   <div class="container">
     <div class="rpa-hero-badge">909 IT Solutions Product</div>
@@ -172,5 +172,18 @@
 </section>
 
 <script src="assets/nav.js"></script>
+<script>
+  (function(){
+    var v = document.getElementById('quickrpaHeroVideo');
+    if (!v) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      v.classList.add('is-ended');
+      v.pause();
+      return;
+    }
+    v.addEventListener('ended', function(){ v.classList.add('is-ended'); }, { once: true });
+    v.addEventListener('error', function(){ v.classList.add('is-ended'); }, { once: true });
+  })();
+</script>
 </body>
 </html>
